@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agile study guide</title>
+<style>
+:root{--bg:#f4f7fa;--fg:#14283a;--mut:#58697a;--card:#fff;--line:#d9e2ea;--pri:#0e6b73;--soft:#dff1ef;--hi:#f2b84b}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1822;--fg:#e4edf3;--mut:#97aab9;--card:#15242f;--line:#27394a;--pri:#4fcdbd;--soft:#16393d;--hi:#e6aa3a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px 12px}
+nav a{white-space:nowrap;padding:4px 10px;border-radius:99px;color:var(--mut);text-decoration:none;font-size:14px}
+nav a:hover{background:var(--soft);color:var(--pri)}
+@media(min-width:960px){body{display:grid;grid-template-columns:200px 1fr}nav{height:100vh;flex-direction:column;border:0;border-right:1px solid var(--line);padding:24px 12px}}
+main{max-width:760px;width:100%;margin:0 auto;padding:24px 20px 64px}
+h1,h2{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;line-height:1.2}
+h1{font-size:clamp(2rem,5vw,3rem);margin:.2em 0}
+h2{font-size:1.7rem;margin:2.2em 0 .4em;border-top:3px solid var(--hi);padding-top:.4em}
+h3{font-size:1.05rem;margin:1.4em 0 .3em}
+.lead{color:var(--mut);font-size:1.1rem}
+figure{margin:1.2em 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+svg{display:block;width:100%;height:auto}
+figcaption{color:var(--mut);font-size:13px;margin-top:6px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.cols>div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:2px 14px 10px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:600}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.b{fill:var(--soft);stroke:var(--pri);stroke-width:1.2}
+.g{fill:var(--card);stroke:var(--mut);stroke-width:1}
+.t{fill:var(--fg);font:600 13px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central}
+.s{fill:var(--mut);font:12px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central}
+.a{stroke:var(--pri);stroke-width:1.6;fill:none;marker-end:url(#m)}
+.dot{stroke:var(--pri);stroke-width:8;stroke-linecap:round;stroke-dasharray:0 58}
+.nb{stroke:var(--mut);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:url(#wob)}
+:root{--c1:#d8f0ec;--c2:#fdeccb;--c3:#f9d9d6;--c4:#d9e6fa}
+@media(prefers-color-scheme:dark){:root{--c1:#17403f;--c2:#4a3a14;--c3:#4a2523;--c4:#1d3350}}
+.p1{fill:var(--c1)}.p2{fill:var(--c2)}.p3{fill:var(--c3)}.p4{fill:var(--c4)}
+.h{fill:var(--fg);font:600 13px "Segoe Print","Bradley Hand","Marker Felt","Comic Sans MS",cursive;text-anchor:middle;dominant-baseline:central}
+.hs{fill:var(--mut);font:11px "Segoe Print","Bradley Hand","Marker Felt","Comic Sans MS",cursive;text-anchor:middle;dominant-baseline:central}
+.hl{text-anchor:start}
+.na{stroke:var(--pri);stroke-width:1.8;fill:none;stroke-linecap:round;marker-end:url(#m);filter:url(#wob)}
+.ny{stroke:var(--mut);stroke-width:1.4;fill:none;stroke-linecap:round;filter:url(#wob)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" style="fill:none;stroke:var(--pri);stroke-width:1.5"/></marker><filter id="wob" filterUnits="userSpaceOnUse" x="-20" y="-20" width="800" height="600"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></defs></svg>
+<nav aria-label="Sections">
+<a href="#why">Why Agile</a><a href="#values">Values</a><a href="#scrum">Scrum</a><a href="#sprint">The sprint</a><a href="#kanban">Kanban</a><a href="#roles">Roles</a><a href="#items">Work items</a><a href="#estimate">Estimating</a><a href="#quality">Ready and Done</a><a href="#habits">Team habits</a><a href="#roadmap">Roadmapping</a><a href="#gloss">Glossary</a><a href="#check">Self-check</a>
+</nav>
+<main>
+<h1>Agile, from the first idea to the daily routine</h1>
+<p class="lead">A study guide built from your course deck and our conversation. Read it top to bottom, then test yourself at the end.</p>
+<figure><svg viewBox="0 0 680 228" role="img" aria-label="Map of the Agile topics in this guide">
+<path class="ny" d="M296 100L180 54M340 88V58M384 100L500 54M296 128L180 174M340 140V170M384 128L500 174"/>
+<ellipse class="nb p2" cx="340" cy="114" rx="56" ry="26"/><text class="h" x="340" y="114">Agile</text>
+<a href="#values"><ellipse class="nb p1" cx="130" cy="34" rx="84" ry="24"/><text class="h" x="130" y="34">Values and principles</text></a>
+<a href="#scrum"><ellipse class="nb p1" cx="340" cy="34" rx="70" ry="24"/><text class="h" x="340" y="34">Scrum</text></a>
+<a href="#kanban"><ellipse class="nb p1" cx="550" cy="34" rx="70" ry="24"/><text class="h" x="550" y="34">Kanban</text></a>
+<a href="#items"><ellipse class="nb p1" cx="130" cy="194" rx="84" ry="24"/><text class="h" x="130" y="194">Work items</text></a>
+<a href="#estimate"><ellipse class="nb p1" cx="340" cy="194" rx="70" ry="24"/><text class="h" x="340" y="194">Estimating</text></a>
+<a href="#roadmap"><ellipse class="nb p3" cx="550" cy="194" rx="70" ry="24"/><text class="h" x="550" y="194">Roadmapping</text></a></svg>
+<figcaption>The whole guide on one napkin. Click a bubble to jump to that section.</figcaption></figure>
+
+<h2 id="why">Why Agile exists</h2>
+<p>In the 1990s many software projects ran over budget, missed deadlines, or built the wrong thing. Waterfall locked requirements early and showed the product only at the end, so mistakes were found too late. In 2001, 17 developers met at a ski lodge in Utah and wrote the Agile Manifesto.</p>
+<figure><svg viewBox="0 0 680 214" role="img" aria-label="Waterfall steps versus repeated agile increments">
+<rect class="b" x="20" y="26" width="100" height="40"/><text class="t" x="70" y="46">Requirements</text>
+<rect class="b" x="148" y="26" width="100" height="40"/><text class="t" x="198" y="46">Design</text>
+<rect class="b" x="276" y="26" width="100" height="40"/><text class="t" x="326" y="46">Build</text>
+<rect class="b" x="404" y="26" width="100" height="40"/><text class="t" x="454" y="46">Test</text>
+<rect class="b" x="532" y="26" width="100" height="40"/><text class="t" x="582" y="46">Release</text>
+<path class="a" d="M122 46H146"/><path class="a" d="M250 46H274"/><path class="a" d="M378 46H402"/><path class="a" d="M506 46H530"/>
+<text class="s" x="340" y="92">Waterfall: the customer sees the product only at the end</text>
+<rect class="g" x="20" y="124" width="140" height="40"/><text class="t" x="90" y="144">Increment 1</text>
+<rect class="g" x="184" y="124" width="140" height="40"/><text class="t" x="254" y="144">Increment 2</text>
+<rect class="g" x="348" y="124" width="140" height="40"/><text class="t" x="418" y="144">Increment 3</text>
+<rect class="g" x="512" y="124" width="140" height="40"/><text class="t" x="582" y="144">Increment 4</text>
+<path class="a" d="M162 144H182"/><path class="a" d="M326 144H346"/><path class="a" d="M490 144H510"/>
+<text class="s" x="340" y="194">Agile: working software and feedback after every increment</text></svg>
+<figcaption>Same goal, different feedback rhythm.</figcaption></figure>
+
+<h2 id="values">The four values and twelve principles</h2>
+<div class="tw"><table><tr><th>We value more</th><th>Over</th></tr>
+<tr><td>Individuals and interactions</td><td>Processes and tools</td></tr>
+<tr><td>Working software</td><td>Comprehensive documentation</td></tr>
+<tr><td>Customer collaboration</td><td>Contract negotiation</td></tr>
+<tr><td>Responding to change</td><td>Following a plan</td></tr></table></div>
+<p>The word is “over,” not “instead of.” The items on the right still matter, just less.</p>
+<div class="cols">
+<div><h3>Deliver value</h3><p>#1 Early, continuous delivery. #3 Deliver working software often. #7 Working software is the measure of progress.</p></div>
+<div><h3>Welcome change</h3><p>#2 Accept changing requirements, even late.</p></div>
+<div><h3>People</h3><p>#4 Business and developers work together daily. #5 Motivated individuals. #6 Face-to-face talk. #11 Self-organizing teams.</p></div>
+<div><h3>Sustainable quality</h3><p>#8 Sustainable pace. #9 Technical excellence. #10 Simplicity: do less work that doesn’t matter.</p></div>
+<div><h3>Learn</h3><p>#12 Reflect regularly and adjust. This is the retrospective.</p></div></div>
+<h3>Pros and cons</h3>
+<div class="cols"><div><p><b>Pros:</b> faster delivery of value, flexibility, customer involvement, better collaboration, higher quality, continuous improvement, lower risk.</p></div>
+<div><p><b>Cons:</b> less predictable, can be chaotic, needs experienced teams, not always a good fit, needs customers to be available, risk of overemphasizing speed.</p></div></div>
+
+<h2 id="scrum">Scrum</h2>
+<p>Scrum works in fixed-length sprints (usually 1 to 4 weeks). The team takes a slice of the backlog, builds a working increment, shows it, reflects, and repeats.</p>
+<figure><svg viewBox="0 0 680 228" role="img" aria-label="The Scrum loop from product backlog to retrospective and back">
+<rect class="g" x="40" y="20" width="160" height="50"/><text class="t" x="120" y="36">Product backlog</text><text class="s" x="120" y="54">Ordered list of work</text>
+<rect class="b" x="260" y="20" width="160" height="50"/><text class="t" x="340" y="36">Sprint planning</text><text class="s" x="340" y="54">Pick work and a goal</text>
+<rect class="b" x="480" y="20" width="160" height="50"/><text class="t" x="560" y="36">Sprint</text><text class="s" x="560" y="54">Daily scrum inside</text>
+<rect class="g" x="480" y="150" width="160" height="50"/><text class="t" x="560" y="166">Increment</text><text class="s" x="560" y="184">Working result</text>
+<rect class="b" x="260" y="150" width="160" height="50"/><text class="t" x="340" y="166">Sprint review</text><text class="s" x="340" y="184">Demo and feedback</text>
+<rect class="b" x="40" y="150" width="160" height="50"/><text class="t" x="120" y="166">Retrospective</text><text class="s" x="120" y="184">Improve the team</text>
+<path class="a" d="M202 45H258"/><path class="a" d="M422 45H478"/><path class="a" d="M560 72V148"/><path class="a" d="M478 175H422"/><path class="a" d="M258 175H202"/><path class="a" d="M120 148V72"/>
+<text class="s" x="162" y="110">next sprint</text>
+<text class="s" x="340" y="222">Teal outline: events. Grey outline: artifacts.</text></svg>
+<figcaption>The loop never ends: every retro feeds the next planning session.</figcaption></figure>
+<div class="cols">
+<div><h3>Roles</h3><p><b>Product Owner:</b> decides what to build and its priority.<br><b>Scrum Master:</b> coaches the process and removes blockers.<br><b>Developers:</b> build the product and decide how.</p></div>
+<div><h3>Events</h3><p>Sprint planning, daily scrum (15 minutes), sprint review, retrospective. Backlog refinement runs throughout.</p></div>
+<div><h3>Artifacts</h3><p>Product backlog (everything wanted), sprint backlog (this sprint’s work), increment (the usable result).</p></div></div>
+
+<h2 id="sprint">Inside a sprint</h2>
+<figure><svg viewBox="0 0 680 170" role="img" aria-label="Ten day sprint timeline with planning, building and wrap-up phases">
+<rect class="b" x="40" y="14" width="112" height="44"/><text class="t" x="96" y="29">Planning</text><text class="s" x="96" y="46">Goal and plan</text>
+<rect class="g" x="156" y="14" width="344" height="44"/><text class="t" x="328" y="29">Build and test</text><text class="s" x="328" y="46">Daily scrum, refinement</text>
+<rect class="b" x="504" y="14" width="112" height="44"/><text class="t" x="560" y="29">Wrap-up</text><text class="s" x="560" y="46">Review, retro</text>
+<rect class="g" x="40" y="72" width="576" height="28"/>
+<path d="M98 72v28M156 72v28M214 72v28M272 72v28M330 72v28M388 72v28M446 72v28M504 72v28M562 72v28" stroke="var(--line)"/>
+<text class="s" x="67 125 183 241 299 357 415 473 531">123456789</text><text class="s" x="589" y="86">10</text>
+<line class="dot" x1="67" x2="589" y1="122" y2="122"/>
+<text class="s" x="340" y="148">Daily scrum: 15 minutes, every working day</text></svg>
+<figcaption>A two-week sprint, shown in working days.</figcaption></figure>
+<ul><li>The sprint length stays fixed, so the team gets a steady rhythm.</li>
+<li>The sprint goal is protected. Scope can be clarified with the Product Owner, but new work isn’t simply dropped in.</li>
+<li>Every sprint ends with a “Done” increment that could be released.</li>
+<li>Common traps: overcommitting, adding work mid-sprint, skipping the retro, treating the review as a status meeting.</li></ul>
+
+<h2 id="kanban">Kanban</h2>
+<p>Kanban has no sprints. Work flows continuously across a board, and a limit on work in progress (WIP) stops the team from starting more than it can finish.</p>
+<figure><svg viewBox="0 0 680 222" role="img" aria-label="Kanban board with To Do, In Progress limited to two, and Done">
+<rect class="g" x="40" y="12" width="190" height="196"/><rect class="g" x="245" y="12" width="190" height="196"/><rect class="g" x="450" y="12" width="190" height="196"/>
+<text class="t" x="135" y="32">To Do</text><text class="t" x="340" y="32">In Progress (limit 2)</text><text class="t" x="545" y="32">Done</text>
+<rect class="b" x="50" y="50" width="170" height="30"/><text class="s" x="135" y="65">Write FAQ page</text>
+<rect class="b" x="50" y="90" width="170" height="30"/><text class="s" x="135" y="105">Test payments</text>
+<rect class="b" x="50" y="130" width="170" height="30"/><text class="s" x="135" y="145">Send launch email</text>
+<rect class="b" x="255" y="50" width="170" height="30"/><text class="s" x="340" y="65">Course descriptions</text>
+<rect class="b" x="255" y="90" width="170" height="30"/><text class="s" x="340" y="105">Registration form</text>
+<rect class="b" x="460" y="50" width="170" height="30"/><text class="s" x="545" y="65">Homepage wireframe</text>
+<rect class="b" x="460" y="90" width="170" height="30"/><text class="s" x="545" y="105">Set up hosting</text></svg>
+<figcaption>In Progress is full, so nothing new starts until a card moves to Done.</figcaption></figure>
+<div class="tw"><table><tr><th>Feature</th><th>Scrum</th><th>Kanban</th><th>Scrumban</th></tr>
+<tr><td>Time-boxed</td><td>Yes</td><td>No</td><td>Optional</td></tr>
+<tr><td>Visual board</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Defined roles</td><td>Yes</td><td>No</td><td>Optional</td></tr>
+<tr><td>WIP limits</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Continuous flow</td><td>No</td><td>Yes</td><td>Yes</td></tr></table></div>
+<p>Pick Scrum for planned product work with regular releases. Pick Kanban for support, maintenance, or small one-off projects with unpredictable requests. Scrum teams that borrow a board and WIP limits are practicing Scrumban.</p>
+
+<h2 id="roles">Who does what</h2>
+<div class="tw"><table><tr><th>Role</th><th>Focus</th><th>Main job</th></tr>
+<tr><td>Product Owner</td><td>Business value</td><td>Define and prioritize what to build</td></tr>
+<tr><td>Scrum Master</td><td>Team process</td><td>Facilitate Scrum, remove blockers</td></tr>
+<tr><td>Developers</td><td>Building</td><td>Turn backlog items into a Done increment</td></tr>
+<tr><td>Release Train Engineer</td><td>Many teams (SAFe)</td><td>Coordinate the Agile Release Train and PI Planning</td></tr>
+<tr><td>Project Manager</td><td>Scope and delivery</td><td>Plan, schedule, budget, risks; not a Scrum role, so the work is shared or kept around the teams</td></tr>
+<tr><td>Tech Lead</td><td>Technical direction</td><td>Code quality and technical decisions</td></tr>
+<tr><td>Stakeholder</td><td>Business needs</td><td>Give input and feedback, mainly at the review</td></tr></table></div>
+<p>Communication is built into the events: the Product Owner and Developers talk during refinement and planning, the Developers run the daily scrum, and the Scrum Master facilitates and clears obstacles. The Product Owner doesn’t say how to build, and the Developers don’t reorder priorities alone.</p>
+
+<h2 id="items">Work items and their size</h2>
+<figure><svg viewBox="0 0 680 240" role="img" aria-label="Epic splits into feature, story and task, getting smaller each time">
+<rect class="b" x="30" y="14" width="400" height="44"/><text class="t" x="230" y="36">Epic: Add user profiles</text>
+<rect class="b" x="70" y="74" width="320" height="44"/><text class="t" x="230" y="96">Feature: Profile photo</text>
+<rect class="b" x="110" y="134" width="240" height="44"/><text class="t" x="230" y="156">Story: Upload a photo</text>
+<rect class="b" x="150" y="194" width="160" height="44"/><text class="t" x="230" y="216">Task: Resize image</text>
+<path class="a" d="M230 60V72"/><path class="a" d="M230 120V132"/><path class="a" d="M230 180V192"/>
+<text class="s" x="540" y="36">Months, many sprints</text><text class="s" x="540" y="96">Weeks, 1 to 3 sprints</text><text class="s" x="540" y="156">Days, fits in one sprint</text><text class="s" x="540" y="216">Hours, a day or less</text></svg>
+<figcaption>Split from the top down until each piece fits in a sprint.</figcaption></figure>
+<ul><li><b>User story:</b> “As a ___, I want ___, so that ___.” One thin slice of value.</li>
+<li><b>Task:</b> a technical step inside a story.</li>
+<li><b>Bug:</b> something already built is broken.</li>
+<li><b>Spike:</b> a time-boxed investigation (for example one day) when the team can’t estimate yet. The output is knowledge, not working software.</li>
+<li><b>Impediment or blocker:</b> anything stopping work. Raise it at the daily scrum.</li></ul>
+<p>Rule of thumb: if a user can see or do it, it’s a story; if it’s behind the scenes, it’s a task. A good story is Independent, Negotiable, Valuable, Estimable, Small, and Testable.</p>
+
+<h2 id="estimate">Estimating</h2>
+<p>Teams estimate relative size, not hours. Story points blend effort, complexity, and uncertainty. The scale jumps because big items can’t be estimated precisely. Epics and features often use T-shirt sizes (S, M, L, XL) instead.</p>
+<figure><svg viewBox="0 0 680 190" role="img" aria-label="Story point scale with example stories">
+<rect class="b" x="34" y="16" width="108" height="56"/><text class="t" x="88" y="38">1</text><text class="s" x="88" y="58">Tiny</text>
+<rect class="b" x="154" y="16" width="108" height="56"/><text class="t" x="208" y="38">2</text><text class="s" x="208" y="58">Small</text>
+<rect class="b" x="274" y="16" width="108" height="56"/><text class="t" x="328" y="38">3</text><text class="s" x="328" y="58">Medium</text>
+<rect class="b" x="394" y="16" width="108" height="56"/><text class="t" x="448" y="38">5</text><text class="s" x="448" y="58">Large</text>
+<rect class="b" x="514" y="16" width="108" height="56"/><text class="t" x="568" y="38">8</text><text class="s" x="568" y="58">Very large</text>
+<path class="a" d="M88 74V106"/><path class="a" d="M328 74V106"/><path class="a" d="M448 74V106"/><path class="a" d="M568 74V106"/>
+<rect class="g" x="34" y="108" width="108" height="40"/><text class="s" x="88" y="128">Edit bio</text>
+<rect class="g" x="274" y="108" width="108" height="40"/><text class="s" x="328" y="128">Reset password</text>
+<rect class="g" x="394" y="108" width="108" height="40"/><text class="s" x="448" y="128">Photo upload</text>
+<rect class="g" x="514" y="108" width="108" height="40"/><text class="s" x="568" y="128">Activity history</text>
+<text class="s" x="340" y="174">Bigger number means more effort, complexity or uncertainty. Example placements only.</text></svg></figure>
+<h3>Planning Poker</h3>
+<ol><li>The Product Owner explains a story and answers questions.</li>
+<li>Everyone silently picks a card (1, 2, 3, 5, 8).</li>
+<li>All reveal together.</li>
+<li>If values differ, the highest and lowest explain their reasoning.</li>
+<li>Re-vote once and lock in the team estimate.</li></ol>
+<p>Velocity is the points a team finishes per sprint. With a velocity of 20 and a backlog of about 100 points, expect roughly 5 sprints. It’s a forecast, not a promise. Anything above 8 should be split, and anything the team can’t size needs a spike.</p>
+
+<h2 id="quality">Definition of Ready and Definition of Done</h2>
+<div class="cols">
+<div><h3>Ready (before the sprint)</h3><ul><li>Clear acceptance criteria</li><li>Small enough for one sprint</li><li>Needed resources, such as designs or access, are available</li></ul></div>
+<div><h3>Done (to count as complete)</h3><ul><li>Code written and reviewed</li><li>Tests written and passing</li><li>Deployed to staging</li><li>Product Owner accepted it</li></ul></div></div>
+
+<h2 id="habits">Habits that make teams work</h2>
+<h3>Retrospective</h3>
+<p>The team asks what went well, what didn’t, and what to change, then picks one to three actions with owners and puts them in the next sprint. Popular formats: Start, Stop, Continue; Mad, Sad, Glad; the 4Ls; Sailboat. Keep it blame-free and follow up on last time’s actions.</p>
+<h3>Dependencies</h3>
+<p>A dependency means one piece of work waits for another. In the course-website example, payment testing needs both the registration form and hosting. Find dependencies in refinement, order the backlog around them, split work into end-to-end slices, agree interfaces early so teams can work in parallel, and treat a stalled dependency as a blocker. Across many teams, a Scrum of Scrums or the Release Train Engineer coordinates.</p>
+<h3>Demand and capacity</h3>
+<p>Demand is the work arriving; capacity is what the team can finish. Agile teams pull work when there’s capacity, limit WIP, prioritize by value, and say “later” or “no” to protect a sustainable pace.</p>
+
+<h2 id="roadmap">Roadmapping and estimating at scale</h2>
+<p>This section comes from the ICEAA 2025 paper “From Zero to Hero: Roadmapping in an Agile World” (Blackthorn and Marquette). The common Agile line is “it’ll be done when it’s done,” but large programs still have to justify staffing and cost. Level-of-effort (LOE) estimates in full-time equivalents (FTEs) are hard to defend, so the authors built a <b>Content-Driven Roadmap (CDR)</b> that links requirements to historical Jira data and supports a Cost Analysis Requirements Description (CARD). The paper’s numbers are fabricated example data, used here only to show the method.</p>
+<h3>What had to be true first</h3>
+<ul><li><b>Program office buy-in</b>, plus engineering expertise to judge the complexity of future work.</li>
+<li><b>Standardized, regularly groomed Jira data</b> that developers already use for sprint planning.</li>
+<li><b>Consistent reporting:</b> monthly staffing and management data, and a Jira snapshot after every Program Increment (PI).</li></ul>
+<figure class="nk"><svg viewBox="0 0 680 190" role="img" aria-label="Six steps from requirements to FTE">
+<rect class="nb p1" x="30" y="20" width="170" height="54" rx="12"/><text class="h" x="115" y="40">Requirements</text><text class="hs" x="115" y="58">traced into Jira</text>
+<rect class="nb p1" x="255" y="20" width="170" height="54" rx="12"/><text class="h" x="340" y="40">Hours per epic</text><text class="hs" x="340" y="58">points weight team hours</text>
+<rect class="nb p1" x="480" y="20" width="170" height="54" rx="12"/><text class="h" x="565" y="40">T-shirt bins</text><text class="hs" x="565" y="58">K-means: XS to XL</text>
+<rect class="nb p2" x="480" y="120" width="170" height="54" rx="12"/><text class="h" x="565" y="140">Roadmap</text><text class="hs" x="565" y="158">epics sized per year</text>
+<rect class="nb p2" x="255" y="120" width="170" height="54" rx="12"/><text class="h" x="340" y="140">Hours</text><text class="hs" x="340" y="158">bin average × epics</text>
+<rect class="nb p3" x="30" y="120" width="170" height="54" rx="12"/><text class="h" x="115" y="140">FTE</text><text class="hs" x="115" y="158">1 FTE = 1,920 hrs/yr</text>
+<path class="na" d="M204 47H251"/><path class="na" d="M429 47H476"/><path class="na" d="M565 78V116"/><path class="na" d="M476 147H429"/><path class="na" d="M251 147H204"/></svg>
+<figcaption>The whole method in six steps.</figcaption></figure>
+<h3>Step 1: trace requirements down to the work</h3>
+<p>The requirements document becomes mission threads (Jira “initiatives”), which split into sub threads. Developers break each sub thread into epics, and epics into stories, spikes, bugs, and tasks. Mission threads and sub threads stayed fixed; epics grew every PI as the team found more nuance. Required Jira fields: Issue Key, Summary, Created, Issue Type, Status, Resolution and Resolved dates, Epic Link, Parent Link, Story Points, and Dev Team.</p>
+<figure class="nk"><svg viewBox="0 0 680 130" role="img" aria-label="Requirements hierarchy in Jira">
+<rect class="nb p4" x="20" y="24" width="108" height="54" rx="12"/><text class="h" x="74" y="44">Requirements</text><text class="h" x="74" y="60">document</text>
+<rect class="nb p4" x="153" y="24" width="108" height="54" rx="12"/><text class="h" x="207" y="44">Mission</text><text class="h" x="207" y="60">threads</text>
+<rect class="nb p4" x="286" y="24" width="108" height="54" rx="12"/><text class="h" x="340" y="44">Sub</text><text class="h" x="340" y="60">threads</text>
+<rect class="nb p1" x="419" y="24" width="108" height="54" rx="12"/><text class="h" x="473" y="44">Epics</text><text class="hs" x="473" y="62">a few PIs each</text>
+<rect class="nb p1" x="552" y="24" width="108" height="54" rx="12"/><text class="h" x="606" y="44">Stories, bugs,</text><text class="h" x="606" y="60">spikes, tasks</text>
+<path class="na" d="M130 51H151"/><path class="na" d="M263 51H284"/><path class="na" d="M396 51H417"/><path class="na" d="M529 51H550"/>
+<path class="ny" d="M20 96H394"/><text class="hs" x="207" y="114">Fixed over time</text>
+<path class="ny" d="M419 96H660"/><text class="hs" x="540" y="114">Grows every PI</text></svg></figure>
+<h3>Step 2: turn story points into hours per epic</h3>
+<p>Jira rarely tracks hours, but teams report hours burned per month. The authors split a team’s hours across its epics in proportion to the story points each epic completed in that PI. Points are only compared within one team, because teams size differently. Example: Team 2 burned 1,600 + 1,760 + 1,920 = 5,280 hours in PI-6 and completed 8 + 10 + 4 + 5 = 27 points. Issue-100 had 8 points, so it gets 8 ÷ 27 × 5,280 ≈ 1,564 hours.</p>
+<figure class="nk"><svg viewBox="0 0 680 150" role="img" aria-label="One team’s hours split by story points across four epics">
+<text class="hs" x="340" y="14">Team 2, PI-6: 5,280 hours across 27 points</text>
+<rect class="nb p1" x="40" y="30" width="178" height="50"/><text class="h" x="129" y="55">Issue-100: 8</text>
+<rect class="nb p2" x="218" y="30" width="222" height="50"/><text class="h" x="329" y="55">Issue-106: 10</text>
+<rect class="nb p3" x="440" y="30" width="89" height="50"/><text class="hs" x="484" y="55">Issue-108: 4</text>
+<rect class="nb p4" x="529" y="30" width="111" height="50"/><text class="h" x="584" y="55">Issue-109: 5</text>
+<text class="h" x="129" y="100">1,564 hrs</text><text class="h" x="329" y="100">1,956 hrs</text><text class="h" x="484" y="100">782 hrs</text><text class="h" x="584" y="100">978 hrs</text>
+<text class="hs" x="340" y="132">hours = (epic points ÷ team points) × team hours</text></svg></figure>
+<h3>Step 3: choose valid data points</h3>
+<p>An epic is a usable analogy only if its full scope was captured. In the example, valid epics grew from 3 at the end of PI-5 to 7, 15, 29, and 38 by PI-9.</p>
+<figure class="nk"><svg viewBox="0 0 680 170" role="img" aria-label="Three tests for a valid data point">
+<rect class="nb p1" x="30" y="14" width="190" height="62" rx="12"/><text class="h" x="125" y="36">Started after</text><text class="hs" x="125" y="56">data collection began</text>
+<rect class="nb p1" x="245" y="14" width="190" height="62" rx="12"/><text class="h" x="340" y="36">Reached Done</text><text class="hs" x="340" y="56">inside the data window</text>
+<rect class="nb p1" x="460" y="14" width="190" height="62" rx="12"/><text class="h" x="555" y="36">Has story points</text><text class="hs" x="555" y="56">on lower-level issues</text>
+<path class="na" d="M125 80L260 116"/><path class="na" d="M340 80V114"/><path class="na" d="M555 80L420 116"/>
+<rect class="nb p2" x="210" y="118" width="260" height="42" rx="12"/><text class="h" x="340" y="139">Valid analogy data point</text></svg>
+<figcaption>All three tests must pass.</figcaption></figure>
+<h3>Step 4: bin the epics into T-shirt sizes</h3>
+<p>The 38 valid epics were grouped into five bins using K-means clustering, which assigns each point to the nearest cluster center and recomputes the centers until they settle. Early on, with only 29 points, a box-and-whisker plot was used instead. Bin averages barely moved between PI-8 and PI-9, so the bins are expected to firm up as data accrues.</p>
+<figure class="nk"><svg viewBox="0 0 680 205" role="img" aria-label="Average hours per epic for each T-shirt size">
+<path class="ny" d="M40 170H640"/>
+<rect class="nb p1" x="70" y="161" width="70" height="9"/><text class="h" x="105" y="150">280</text><text class="h" x="105" y="188">XS</text>
+<rect class="nb p1" x="190" y="121" width="70" height="49"/><text class="h" x="225" y="110">1,551</text><text class="h" x="225" y="188">S</text>
+<rect class="nb p2" x="310" y="85" width="70" height="85"/><text class="h" x="345" y="74">2,705</text><text class="h" x="345" y="188">M</text>
+<rect class="nb p2" x="430" y="66" width="70" height="104"/><text class="h" x="465" y="55">3,299</text><text class="h" x="465" y="188">L</text>
+<rect class="nb p3" x="550" y="40" width="70" height="130"/><text class="h" x="585" y="29">4,126</text><text class="h" x="585" y="188">XL</text></svg>
+<figcaption>Average hours per epic in each bin (example data).</figcaption></figure>
+<h3>Step 5: build the roadmap and convert it to FTE</h3>
+<p>The roadmap lists each mission thread, sub thread, and epic across four fiscal years, with a T-shirt size per year. Work is split into <b>Critical Enhancements</b> (new capability) and <b>Product Support</b> (maintenance and bug fixes). Four years balances Agile’s short view with the usual seven-year defense planning outlook. Sizes become hours using the bin averages, and hours become FTE at 1,920 hours per year. For FY25 the example roadmap held 120 epics and 124,386 hours, which is 64.8 FTE.</p>
+<h3>Step 6: scale for what the roadmap can’t see</h3>
+<figure class="nk"><svg viewBox="0 0 680 240" role="img" aria-label="FY25 FTE built up from the roadmap through three scaling factors">
+<text class="h hl" x="14" y="29">Roadmap (Pre-I&amp;T)</text><rect class="nb p1" x="170" y="14" width="246" height="30"/><text class="h hl" x="424" y="29">64.8 FTE</text>
+<text class="h hl" x="14" y="71">I&amp;T phase</text><rect class="nb p2" x="416" y="56" width="97" height="30"/><text class="h hl" x="521" y="71">+25.5 (39.3%)</text>
+<text class="h hl" x="14" y="113">New scope growth</text><rect class="nb p3" x="513" y="98" width="33" height="30"/><text class="h hl" x="554" y="113">+8.6 (9.5%)</text>
+<text class="h hl" x="14" y="155">Sizing accuracy</text><rect class="nb p4" x="546" y="140" width="65" height="30"/><text class="h hl" x="470" y="155" style="text-anchor:end">+17.2 (19.1%)</text>
+<path class="ny" d="M170 184H610"/>
+<text class="h hl" x="14" y="207">Total</text><rect class="nb p1" x="170" y="192" width="440" height="30"/><text class="h" x="390" y="207">116.1 FTE</text></svg>
+<figcaption>FY25 example, in FTE. The three factors add about 79% on top of the raw roadmap.</figcaption></figure>
+<p>The raw roadmap only covers epics finished before Integration and Test (I&amp;T), so three correction factors were added:</p>
+<ul><li><b>I&amp;T phase, 39.3%:</b> 49,875 I&amp;T hours ÷ 125,000 Pre-I&amp;T hours.</li>
+<li><b>New scope, 9.5%:</b> 16,452 hours of epics missing from the 2023 roadmap ÷ 1,920 = 8.56 FTE, divided by 90.2 FTE of core development.</li>
+<li><b>Sizing accuracy, 19.1%:</b> actual FY24 hours (24,327) against the roadmap forecast (20,426), so (24,327 ÷ 20,426) − 1.</li></ul>
+<p>Total FY25 need: 64.8 + 25.5 + 8.6 + 17.2 = 116.1 FTE, rising to 127.5 in FY28. The roadmap was then scaled to each mission thread, giving the program office an FTE view per requirement. Because it is modular, it supported quick “what if” funding drills. The authors expect the I&amp;T factor to fade as I&amp;T work enters the roadmap directly.</p>
+<h3>What to take from it</h3>
+<ul><li>Agile work can be estimated defensibly if the Jira hierarchy is clean and every requirement traces to epics.</li>
+<li>Story points are not rigorously defined, so use them only as weights inside one team.</li>
+<li>Early estimates rest on few data points. Refresh the bins every PI.</li>
+<li>Estimators can’t see everything, so measure and apply scaling factors, then retire them as data improves.</li></ul>
+
+<h2 id="gloss">Glossary</h2>
+<div class="tw"><table><tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Program Increment (PI)</td><td>A block of several sprints used for planning in SAFe. The paper’s example uses three months.</td></tr>
+<tr><td>Initiative or mission thread</td><td>The top Jira level, tied directly to a requirement.</td></tr>
+<tr><td>LOE</td><td>Level of effort: an estimate based on how many people are needed rather than on a defined product.</td></tr>
+<tr><td>FTE</td><td>Full-time equivalent. The paper assumes 1,920 hours per year.</td></tr>
+<tr><td>CDR</td><td>Content-Driven Roadmap: time-phased epics sized from historical data.</td></tr>
+<tr><td>CARD</td><td>Cost Analysis Requirements Description, the document a cost estimate rests on.</td></tr>
+<tr><td>Pre-I&amp;T and I&amp;T</td><td>Software development before and during Integration and Test.</td></tr>
+<tr><td>K-means</td><td>An algorithm that groups numbers into k clusters around moving centers.</td></tr>
+<tr><td>FYDP</td><td>Future Years Defense Program, the seven-year planning outlook.</td></tr></table></div>
+
+<h2 id="check">Self-check</h2>
+<details><summary>What does “over” mean in the Manifesto values?</summary><p>The right-hand items still have value; the left-hand ones are valued more.</p></details>
+<details><summary>Who decides how much work goes into a sprint?</summary><p>The Developers decide how much they can take on. The Product Owner sets priorities.</p></details>
+<details><summary>What does a WIP limit do?</summary><p>It caps items in progress so the team finishes work instead of starting more, and it exposes bottlenecks.</p></details>
+<details><summary>A story is too big to estimate. What are two options?</summary><p>Split it into smaller stories, or run a time-boxed spike to learn enough to estimate.</p></details>
+<details><summary>What is the difference between the Definition of Ready and Done?</summary><p>Ready is the bar a story must meet to enter a sprint. Done is the bar it must meet to count as complete.</p></details>
+<details><summary>When would you choose Kanban over Scrum?</summary><p>For unpredictable, continuous work such as support, or small projects where sprints add more overhead than value.</p></details>
+
+<details><summary>Why are story points used only as weights within one team?</summary><p>Teams size differently, so points aren’t comparable across teams. Each team’s hours are split only across its own epics.</p></details>
+<details><summary>What three tests make an epic a valid data point?</summary><p>It started after data collection began, it reached Done within the data, and it has story points on its lower-level issues.</p></details>
+<details><summary>What does the 39.3% factor represent?</summary><p>The extra Integration and Test effort the Pre-I&amp;T roadmap didn’t capture: 49,875 ÷ 125,000.</p></details>
+<p style="margin-top:3em;color:var(--mut);font-size:14px">This guide covers the Agile half of your deck plus the ICEAA roadmapping paper (its figures are example data). The DevOps slides (pipelines, Docker, Kubernetes, Terraform, security tools) are not included.</p>
+</main>
+</body>
+</html>
