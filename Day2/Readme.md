@@ -1,24 +1,24 @@
 # Day 2 — Private S3, KMS, and WAF
 
-This folder demonstrates AWS storage encryption and request filtering with
-Terraform; Cloudflare and CloudFront below describe an intended, unconfigured design.
+This folder configures a private, KMS-encrypted S3 origin behind CloudFront and
+AWS WAF. Cloudflare below describes the intended DNS/proxy layer.
 
 ## Current configuration
 
-- AWS provider region: `eu-central-1`; an unused `us-east-1` provider is declared.
+- AWS provider region: `eu-central-1`; the `us-east-1` alias is used for CloudFront WAF.
 - S3 bucket: `nti-terraform-day-2-hamada` by default; changeable with `s3_bucket`.
-- S3 object key: `Hamada/index.html`.
+- Portfolio build `hamada-portfolio/dist/` is uploaded to S3; `index.html` is
+  the CloudFront root page.
 - Bucket default encryption: SSE-KMS with S3 Bucket Key enabled.
 - Public access: all four S3 Block Public Access settings are enabled.
 - KMS key: `alias/Hamada_key`, automatic rotation enabled, nine-day deletion window.
-- WAF: regional Web ACL, default allow, AWS Common Rule Set, metrics and sampling.
+- WAF: CloudFront-scoped Web ACL in `us-east-1`, default allow, AWS Common Rule
+  Set, metrics/sampling, and CloudWatch logging (30-day retention).
 
-**Before planning:** `S3.tf` refers to `index.html`, but this folder has
-`index_day2.html`. Resolve the mismatch before running Terraform.
-
-CloudFront, OAC, ACM, Cloudflare DNS, tenant routing, signed access, and
-CloudFront Functions are not configured here. The WAF is `REGIONAL`; CloudFront
-requires `CLOUDFRONT` scope. Confirm ownership with the trainer before changes.
+CloudFront OAC/S3 access, WAF, ACM validation, hostname alias, and the proxied
+Cloudflare CNAME are defined but unapplied. Tenant routing, signed content, and
+CloudFront Functions remain unconfigured. Confirm trainer ownership; set
+`CLOUDFLARE_API_TOKEN` locally and never commit it.
 
 ## Intended request path
 
@@ -29,8 +29,8 @@ Visitor --HTTPS--> Cloudflare proxy --HTTPS--> CloudFront --OAC--> Private S3
 - Cloudflare provides DNS and, when proxied, receives visitor traffic first.
 - CloudFront is the CDN distribution; S3 is its origin and stores the objects.
 - OAC signs CloudFront's requests to S3 so the bucket can remain private.
-- S3 prefixes such as `Hamada/` organize tenant files; prefixes alone do not
-  enforce tenant security.
+- S3 prefixes can organize tenant files; this sample is at the bucket root, and
+  prefixes alone do not enforce tenant security.
 - Confirm hostnames/access rules with the trainer. CloudFront ACM certificates
   are typically in `us-east-1`.
 
@@ -95,6 +95,6 @@ configuration inspected → test result → what I can explain now**.
 
 ## Terraform
 
-From `Day2/`, run `terraform init`, `terraform validate`, and `terraform plan`.
-Review the plan, AWS account, region, and cost before applying. State files can
-contain sensitive details; keep them private.
+Rebuild changed portfolio files in `hamada-portfolio/` with `npm ci` then
+`npm run build`. From `Day2/`, run `terraform init`, `terraform validate`, and
+`terraform plan`; review cost/account/region and keep state private.

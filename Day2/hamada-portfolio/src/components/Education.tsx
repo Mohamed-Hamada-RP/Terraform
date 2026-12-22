@@ -1,0 +1,1 @@
+export default function Education() { return <section id="education"><h2>Education</h2><div className="card"><h3>B.Sc. in Information Technology</h3><p>Faculty of Computer Science and Information, Mansoura University, Egypt. Graduation year: 2026.</p></div></section> }

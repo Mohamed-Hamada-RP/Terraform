@@ -1,7 +1,8 @@
-resource "aws_wafv2_web_acl" "Hamada-Waf" {
+resource "aws_wafv2_web_acl" "Hamada_Waf" {
   name        = "Hamada-Waf"
   description = "WAF for Hamada"
-  scope       = "REGIONAL"
+  scope       = "CLOUDFRONT"
+  provider    = aws.us_east_1
 
   default_action {
     allow {}
@@ -33,5 +34,5 @@ resource "aws_wafv2_web_acl" "Hamada-Waf" {
       metric_name                = "AWS-AWSManagedRulesCommonRuleSet"
       sampled_requests_enabled   = true
     }
-  } 
+  }
 }
